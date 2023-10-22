@@ -1,5 +1,5 @@
 const { Client, GatewayIntentBits, Partials, Collection } = require('discord.js');
-const { token, botID } = require('./config.json');
+const { token } = require('./config.json');
 
 const client = new Client({
     intents: [
