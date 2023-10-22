@@ -7,7 +7,7 @@ module.exports = {
     async execute(client) {
         console.log(`${client.user.username} ismi ile giriş yaptım!`);
         client.user.setStatus('idle');
-        client.user.setActivity({ name: 'Seri 1', type: ActivityType.Watching });
+        client.user.setActivity({ name: 'Bot Yapma Serisi', type: ActivityType.Watching });
 
         loadCommands(client);
     },
