@@ -1,4 +1,4 @@
-const { Interaction, Client } = require("discord.js");
+const { Interaction, Client } = require('discord.js');
 
 module.exports = {
     name: 'interactionCreate',
@@ -10,12 +10,18 @@ module.exports = {
         if (!interaction.isCommand()) return;
 
         const command = client.commands.get(interaction.commandName);
-        if (!command) return interaction.reply({ content: 'Bu komut şuanda çalışmıyor!', ephemeral: true });
+        if (!command) return interaction.reply({ content: 'Bu komut şuanda kapalı!', ephemeral: true });
 
         try {
-            await command.execute(interaction, client);
-        } catch (e) {
-            await interaction.reply({ content: 'Bu komut şuanda çalışmıyor!', ephemeral: true });
+            const subCommand = interaction.options.getSubcommand(false);
+            if (subCommand) {
+                const subCommandFile = client.subCommands.get(`${interaction.commandName}.${subCommand}`);
+                if (!subCommandFile) return interaction.reply({ content: 'Böyle bir komut bulunmuyor!', ephemeral: true });
+                subCommandFile.execute(interaction, client);
+            } else command.execute(interaction, client);
+        } catch (error) {
+            console.warn(error);
+            await interaction.reply({ content: 'Bu komutu kullanırken bir hataya rastladım! Hata: ' + error, ephemeral: true });
         };
     },
 };
