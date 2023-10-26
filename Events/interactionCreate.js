@@ -20,7 +20,6 @@ module.exports = {
                 subCommandFile.execute(interaction, client);
             } else command.execute(interaction, client);
         } catch (error) {
-            console.warn(error);
             await interaction.reply({ content: 'Bu komutu kullanırken bir hataya rastladım! Hata: ' + error, ephemeral: true });
         };
     },
