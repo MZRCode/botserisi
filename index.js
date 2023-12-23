@@ -1,5 +1,5 @@
 const { Client, GatewayIntentBits, Partials, Collection } = require('discord.js');
-const { token } = require('./config.json');
+const { token, mongoURL } = require('./config.json');
 const mongo = require('mongoose');
 mongo.set('strictQuery', false);
 
@@ -19,7 +19,7 @@ const { loadEvents } = require('./Handlers/eventHandler');
 loadEvents(client);
 
 const { connect } = require('mongoose');
-connect(client.config.DatabaseURL, {
+connect(mongoURL, {
 }).then(() => console.log('Database Hazır ✅'));
 
 client.login(token);
