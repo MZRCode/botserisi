@@ -22,4 +22,51 @@ const { connect } = require('mongoose');
 connect(mongoURL, {
 }).then(() => console.log('Database Hazır ✅'));
 
+// Fetch
+(async () => {
+    const veri = await fetch('https://discord.com/api/v10/users/@me/guilds', {
+        method: 'GET',
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bot ${token}`,
+        },
+        params: {
+            limit: 2,
+        },
+    })
+
+    const data = await veri.json();
+
+    if (veri.ok === 200) {
+        console.log('Başarılı!');
+    } else {
+        console.log('İstek başarısız!');
+    };
+
+    console.log(data);
+})();
+
+// Axios
+const axios = require('axios');
+
+(async () => {
+  try {
+    const res = await axios.get('https://discord.com/api/v10/users/@me/guilds', {
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bot ${token}`,
+      },
+      params: {
+        limit: 2, // İlk 2 sunucuyu getir
+      },
+    });
+
+    console.log('Başarılı!');
+    console.log(res.data); // Sunucu bilgileri
+  } catch (error) {
+    console.error('İstek başarısız!');
+    console.error(error);
+  }
+})();
+
 client.login(token);
